@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="KioskAdmin.Views.OrderManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundColor}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 헤더 -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="주문 관리" FontSize="28" FontWeight="Bold"
+                      VerticalAlignment="Center"
+                      Foreground="{StaticResource TextPrimaryColor}"/>
+            <Button Content="🔄 새로고침" 
+                   Command="{Binding RefreshCommand}"
+                   Style="{StaticResource TouchButtonStyle}"
+                   HorizontalAlignment="Right"
+                   Width="150"/>
+        </Grid>
+
+        <!-- 필터 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="전체" 
+                   Command="{Binding FilterCommand}"
+                   CommandParameter="ALL"
+                   Style="{StaticResource CategoryButtonStyle}"/>
+            <Button Content="대기" 
+                   Command="{Binding FilterCommand}"
+                   CommandParameter="PENDING"
+                   Style="{StaticResource CategoryButtonStyle}"/>
+            <Button Content="접수" 
+                   Command="{Binding FilterCommand}"
+                   CommandParameter="ACCEPTED"
+                   Style="{StaticResource CategoryButtonStyle}"/>
+            <Button Content="조리중" 
+                   Command="{Binding FilterCommand}"
+                   CommandParameter="COOKING"
+                   Style="{StaticResource CategoryButtonStyle}"/>
+            <Button Content="완료" 
+                   Command="{Binding FilterCommand}"
+                   CommandParameter="COMPLETED"
+                   Style="{StaticResource CategoryButtonStyle}"/>
+        </StackPanel>
+
+        <!-- 주문 목록 -->
+        <DataGrid Grid.Row="2" 
+                 ItemsSource="{Binding Orders}"
+                 SelectedItem="{Binding SelectedOrder}"
+                 Style="{StaticResource TouchDataGridStyle}"
+                 ColumnHeaderStyle="{StaticResource TouchDataGridColumnHeaderStyle}"
+                 CellStyle="{StaticResource TouchDataGridCellStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="주문번호" Binding="{Binding OrderNumber}" Width="180"/>
+                <DataGridTextColumn Header="테이블" Binding="{Binding TableNumber}" Width="100"/>
+                <DataGridTextColumn Header="금액" Binding="{Binding TotalAmount, StringFormat='{}{0:N0}원'}" Width="120"/>
+                <DataGridTemplateColumn Header="상태" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                                   CornerRadius="15" Padding="12,5">
+                                <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}" 
+                                          Foreground="White" FontWeight="SemiBold"
+                                          HorizontalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="주문 시간" Binding="{Binding OrderedAt, StringFormat='HH:mm'}" Width="100"/>
+                <DataGridTemplateColumn Header="메뉴" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ItemsSummary}" TextTrimming="CharacterEllipsis"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 주문 액션 버튼 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" 
+                   HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="접수" 
+                   Command="{Binding AcceptOrderCommand}"
+                   Style="{StaticResource TouchButtonStyle}"
+                   Background="{StaticResource SuccessColor}"
+                   Width="140" Margin="0,0,10,0"/>
+            <Button Content="조리 시작" 
+                   Command="{Binding StartCookingCommand}"
+                   Style="{StaticResource TouchButtonStyle}"
+                   Background="{StaticResource AccentColor}"
+                   Width="140" Margin="0,0,10,0"/>
+            <Button Content="완료" 
+                   Command="{Binding CompleteOrderCommand}"
+                   Style="{StaticResource TouchButtonStyle}"
+                   Background="{StaticResource PrimaryColor}"
+                   Width="140" Margin="0,0,10,0"/>
+            <Button Content="취소" 
+                   Command="{Binding CancelOrderCommand}"
+                   Style="{StaticResource TouchButtonStyle}"
+                   Background="{StaticResource WarningColor}"
+                   Width="140"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

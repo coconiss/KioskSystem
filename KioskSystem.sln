@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KioskAdmin", "KioskAdmin\KioskAdmin.csproj", "{15671F7B-CDF3-41EE-812E-9A50DA3D2AFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KioskTableClient", "KioskTableClient\KioskTableClient.csproj", "{E7D85CE6-E023-425E-8099-70893A743FD2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KioskServer", "KioskServer\KioskServer.csproj", "{015ACCC0-F507-4E99-843C-2F85E7165DA4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{15671F7B-CDF3-41EE-812E-9A50DA3D2AFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15671F7B-CDF3-41EE-812E-9A50DA3D2AFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15671F7B-CDF3-41EE-812E-9A50DA3D2AFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15671F7B-CDF3-41EE-812E-9A50DA3D2AFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7D85CE6-E023-425E-8099-70893A743FD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7D85CE6-E023-425E-8099-70893A743FD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7D85CE6-E023-425E-8099-70893A743FD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7D85CE6-E023-425E-8099-70893A743FD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{015ACCC0-F507-4E99-843C-2F85E7165DA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{015ACCC0-F507-4E99-843C-2F85E7165DA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{015ACCC0-F507-4E99-843C-2F85E7165DA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{015ACCC0-F507-4E99-843C-2F85E7165DA4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {66D195C2-D1A8-431C-BD6E-5DFE9B7C88A4}
+	EndGlobalSection
+EndGlobal
